@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Matematik &amp; Fizik Denklemleri</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <!-- MathJax v3 Configuration -->
+  <script>
+    window.MathJax = {
+      tex: {
+        inlineMath: [['$', '$'], ['\\(', '\\)']],
+        displayMath: [['$$', '$$'], ['\\[', '\\]']],
+        macros: {
+          llbracket: '\\mathopen{[\\![}',
+          rrbracket: '\\mathclose{]\\!]}'
+        }
+      },
+      options: {
+        skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre', 'code']
+      },
+      svg: {
+        fontCache: 'global'
+      }
+    };
+  </script>
+  <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js"></script>
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background-color: #f8fafc;
+      color: #0f172a;
+    }
+    .eq-card {
+      transition: transform 0.18s ease, box-shadow 0.18s ease, border-color 0.18s ease;
+    }
+    .eq-card:hover {
+      transform: translateY(-2px);
+      border-color: #cbd5e1;
+      box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+    }
+    .math-stage {
+      overflow-x: auto;
+      overflow-y: hidden;
+      scrollbar-width: thin;
+      scrollbar-color: #cbd5e1 transparent;
+    }
+    .math-stage::-webkit-scrollbar {
+      height: 5px;
+    }
+    .math-stage::-webkit-scrollbar-thumb {
+      background-color: #cbd5e1;
+      border-radius: 9999px;
+    }
+    .math-stage mjx-container {
+      margin: 0 !important;
+      font-size: 1.05rem;
+      color: #0f172a;
+    }
+    .modal-math mjx-container {
+      margin: 0.2rem 0 !important;
+      color: #0f172a;
+    }
+    .modal-backdrop {
+      transition: opacity 0.18s ease;
+    }
+    .modal-panel {
+      transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), opacity 0.2s ease;
+    }
+  </style>
+</head>
+<body class="min-h-screen antialiased selection:bg-slate-200 selection:text-slate-900">
+
+  <!-- Üst Başlık / Header -->
+  <header class="sticky top-0 z-20 bg-[#f8fafc]/90 backdrop-blur-md border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-5">
+      <div class="flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="flex items-center flex-wrap gap-3">
+          <h1 class="text-xl sm:text-2xl font-semibold tracking-tight text-slate-900">
+            Matematik &amp; Fizik Denklemleri
+          </h1>
+          <span id="countBadge" class="inline-flex items-center px-3 py-1 rounded-full text-xs font-medium bg-white border border-slate-200 text-slate-600 shadow-sm">
+            Toplam 73 Denklem
+          </span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 w-full md:w-auto">
+          <!-- Arama Çubuğu -->
+          <div class="relative flex-1 sm:w-80">
+            <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+            </svg>
+            <input
+              id="searchInput"
+              type="text"
+              placeholder="Başlık, kategori veya LaTeX ara..."
+              class="w-full pl-10 pr-9 py-2.5 text-sm bg-white border border-slate-200 rounded-xl text-slate-800 placeholder-slate-400 shadow-sm focus:outline-none focus:ring-2 focus:ring-slate-300 focus:border-slate-300 transition"
+            />
+            <button
+              id="clearSearch"
+              type="button"
+              aria-label="Aramayı temizle"
+              class="hidden absolute right-2.5 top-1/2 -translate-y-1/2 p-1 rounded-md text-slate-400 hover:text-slate-600 hover:bg-slate-100 transition"
+            >
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+              </svg>
+            </button>
+          </div>
+
+          <!-- Tümünü Kopyala Butonu -->
+          <button
+            id="copyAllBtn"
+            type="button"
+            class="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 active:scale-[0.98] shadow-sm transition whitespace-nowrap"
+          >
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Tümünü Kopyala</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Ana İçerik / Kart Galerisi -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8">
+    <div id="grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+    <!-- Sonuç Bulunamadı Durumu -->
+    <div id="emptyState" class="hidden text-center py-20 px-4">
+      <div class="inline-flex items-center justify-center w-12 h-12 rounded-2xl bg-white border border-slate-200 text-slate-400 shadow-sm mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+      <p class="text-slate-600 font-medium">Eşleşen denklem bulunamadı.</p>
+      <p class="text-slate-400 text-sm mt-1">Farklı bir başlık, kategori veya LaTeX ifadesi deneyin.</p>
+    </div>
+  </main>
+
+  <!-- Toast Bildirimi -->
+  <div
+    id="toast"
+    class="fixed bottom-6 left-1/2 -translate-x-1/2 z-50 pointer-events-none opacity-0 translate-y-2 transition-all duration-200"
+  >
+    <div class="inline-flex items-center gap-2 px-4 py-2.5 rounded-full bg-slate-900 text-white text-sm font-medium shadow-lg">
+      <svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+      </svg>
+      <span id="toastText">Kopyalandı!</span>
+    </div>
+  </div>
+
+  <!-- Denklem Açıklama Modalı -->
+  <div
+    id="explainModal"
+    class="fixed inset-0 z-50 hidden items-center justify-center p-4 sm:p-6 bg-slate-900/35 backdrop-blur-[2px] modal-backdrop opacity-0"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modalTitle"
+  >
+    <div
+      id="modalPanel"
+      class="modal-panel w-full max-w-2xl max-h-[88vh] bg-white border border-slate-200 rounded-3xl shadow-2xl flex flex-col overflow-hidden opacity-0 scale-[0.98]"
+    >
+      <!-- Modal Üst Bar -->
+      <div class="flex items-center justify-between gap-4 px-6 py-4 border-b border-slate-100 bg-slate-50/70">
+        <div class="min-w-0">
+          <div class="flex items-center gap-2">
+            <p class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">Sıfırdan Rehber</p>
+            <span id="modalCategory" class="inline-flex items-center px-2 py-0.5 rounded-full text-[11px] font-medium bg-white border border-slate-200 text-slate-600"></span>
+          </div>
+          <h2 id="modalTitle" class="text-base sm:text-lg font-semibold text-slate-900 truncate mt-0.5">Denklem Başlığı</h2>
+        </div>
+        <button
+          id="closeModalBtn"
+          type="button"
+          aria-label="Açıklama penceresini kapat"
+          class="shrink-0 w-9 h-9 inline-flex items-center justify-center rounded-xl bg-white border border-slate-200 text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M6 18L18 6M6 6l12 12" />
+          </svg>
+        </button>
+      </div>
+
+      <!-- Modal İçeriği -->
+      <div class="overflow-y-auto px-6 py-5 space-y-5">
+        <div class="rounded-2xl bg-slate-50 border border-slate-200/80 px-4 py-4">
+          <div id="modalEquation" class="modal-math math-stage flex items-center justify-center text-center"></div>
+        </div>
+
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">1</span>
+            <h3 class="text-sm font-semibold text-slate-900">Günlük Dille Ne Bu?</h3>
+          </div>
+          <p id="modalStory" class="modal-math text-sm leading-relaxed text-slate-600"></p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">2</span>
+            <h3 class="text-sm font-semibold text-slate-900">Sembol Sözlüğü</h3>
+          </div>
+          <p id="modalSymbols" class="modal-math text-sm leading-relaxed text-slate-600"></p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">3</span>
+            <h3 class="text-sm font-semibold text-slate-900">Nasıl Hesaplanır? (Örnekle)</h3>
+          </div>
+          <p id="modalCalc" class="modal-math text-sm leading-relaxed text-slate-600"></p>
+        </section>
+
+        <section class="rounded-2xl border border-slate-200/80 bg-white p-4 sm:p-5">
+          <div class="flex items-center gap-2 mb-2">
+            <span class="inline-flex items-center justify-center w-6 h-6 rounded-lg bg-slate-100 text-slate-700 text-xs font-semibold">4</span>
+            <h3 class="text-sm font-semibold text-slate-900">Ne İşe Yarar?</h3>
+          </div>
+          <p id="modalUse" class="modal-math text-sm leading-relaxed text-slate-600"></p>
+        </section>
+      </div>
+
+      <!-- Modal Alt Bar -->
+      <div class="flex items-center justify-between gap-3 px-6 py-4 border-t border-slate-100 bg-slate-50/70">
+        <span class="text-xs text-slate-400">Kapatmak için <kbd class="px-1.5 py-0.5 rounded bg-white border border-slate-200 text-slate-600 font-sans">Esc</kbd> tuşuna basın</span>
+        <button
+          id="modalCopyBtn"
+          type="button"
+          class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs sm:text-sm font-medium bg-slate-900 text-white hover:bg-slate-800 transition"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Denklemi Kopyala ($$)</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Sol tarafı (ilk '=' öncesini) alıp $$...$$ içine koyan yardımcı fonksiyon
+    function extractLhs(latex) {
+      const idx = latex.indexOf('=');
+      const lhs = idx === -1 ? latex : latex.slice(0, idx);
+      return lhs.trim();
+    }
+
+    // 73 denklemin tamamı: başlık, kategori, tam LaTeX ve sıfırdan 4 bölümlü açıklama
+    const equations = [
+      {
+        title: "Özdeşlik Üssü",
+        category: "Kuantum Mekanigi",
+        latex: "2^{\\langle \\psi | \\hat{I} | \\psi \\rangle} = 2^1 = \\mathbf{2}",
+        story: "Bir sistemin durumunu bozmadan 'olduğu gibi duruyor mu?' diye kontrol edip sonucu $2$'nin tepesine üs olarak koyuyorsun.",
+        symbols: "$2$ = taban sayı; $\\vert\\psi\\rangle$ = sistemin durumu; $\\hat{I}$ = hiçbir şeyi değiştirmeyen birim işlem.",
+        calc: "Durum normu $1$ ise formül $\\langle\\psi\\vert\\hat{I}\\vert\\psi\\rangle = 1$ verir; sonra $2^1 = 2$ hesaplanır.",
+        use: "Hesaplamada 'boş işlem gerçekten hiçbir şeyi değiştirmedi mi?' diye sağlamasını yapmaya yarar."
+      },
+      {
+        title: "Bekenstein-Hawking Entropisi",
+        category: "Kuantum Kütleçekim",
+        latex: "2^{\\frac{4G\\hbar}{c^3} \\cdot S_{BH}} = 2^A = \\mathbf{8} \\quad (\\text{Eğer alan } A=3 \\text{ ise})",
+        story: "Bir kara deliğin sınır yüzeyinin büyüklüğüne bakıp içerideki bilgi kapasitesini $2$'nin kuvveti olarak sayıyorsun.",
+        symbols: "$S_{BH}$ = kara delik entropisi (dağınıklık/bilgi ölçüsü); $A$ = sadeleştirilmiş yüzey alanı; $G, \\hbar, c$ = fizik sabitleri.",
+        calc: "Alan $A = 3$ verildiğinde formül $2^A \\to 2^3 = 8$ olur.",
+        use: "Uzay-zaman sınırlarının ne kadar veri taşıyabileceğini hayal etmeyi ve kontrol etmeyi sağlar."
+      },
+      {
+        title: "Fermiyonik Anti-Komütatör",
+        category: "Kuantum Alan Kuramı",
+        latex: "\\{\\hat{c}, \\hat{c}^\\dagger\\} = \\hat{c}\\hat{c}^\\dagger + \\hat{c}^\\dagger\\hat{c} = 1",
+        story: "İki farklı sırayla 'parçacık ekle/çıkar' yaptığında ortaya çıkan toplam etkiyi ölçen kuraldır.",
+        symbols: "$\\hat{c}^\\dagger$ = parçacık ekleme işlemi; $\\hat{c}$ = parçacık çıkarma işlemi; $\\{a,b\\} = ab + ba$.",
+        calc: "İki sıranın toplamı $\\hat{c}\\hat{c}^\\dagger + \\hat{c}^\\dagger\\hat{c} = 1$ olarak sabitlenir.",
+        use: "Elektronların aynı koltuğa sıkışmamasını (Pauli kuralı) ve maddenin katı durmasını açıklar."
+      },
+      {
+        title: "Bozonik Komütatör",
+        category: "Kuantum Mekanigi",
+        latex: "[\\hat{a}, \\hat{a}^\\dagger] = 1",
+        story: "Salıncağı itmekle durdurmak arasındaki sıra farkının standart birim basamağıdır.",
+        symbols: "$\\hat{a}^\\dagger$ = bir birim enerji/foton ekleme; $\\hat{a}$ = bir birim azaltma; $[a,b] = ab - ba$.",
+        calc: "Sıra farkı $\\hat{a}\\hat{a}^\\dagger - \\hat{a}^\\dagger\\hat{a} = 1$ çıkar.",
+        use: "Lazer ışığı, foton sayımı ve titreşen atomların enerji basamaklarını kurar."
+      },
+      {
+        title: "Pauli-X İz Karesi",
+        category: "Doğrusal Cebir",
+        latex: "\\text{Tr}(\\sigma_x^2) = \\mathbf{2}",
+        story: "İki durumlu bir anahtarın 'ters çevirme' hareketinin karesini alıp köşegenindeki sayıları topluyorsun.",
+        symbols: "$\\sigma_x$ = ters çevirme matrisi (0'ı 1, 1'i 0 yapar); $\\text{Tr}$ = köşegen toplamı.",
+        calc: "$\\sigma_x = \\begin{pmatrix}0&1\\\\1&0\\end{pmatrix} \\Rightarrow \\sigma_x^2 = \\begin{pmatrix}1&0\\\\0&1\\end{pmatrix} \\Rightarrow 1 + 1 = 2$.",
+        use: "Kuantum bilgisayar kapılarının boyutunu ve tutarlılığını kontrol eder."
+      },
+      {
+        title: "Çift Komütatör",
+        category: "Operatör Kuramı",
+        latex: "[[\\hat{x}, \\hat{T}], \\hat{p}] = \\mathbf{0}",
+        story: "Konum, hız/enerji ve momentum işlemlerini arka arkaya 'sıra farkı' testine sokuyorsun.",
+        symbols: "$\\hat{x}$ = konum; $\\hat{T}$ = hareket enerjisi; $\\hat{p}$ = momentum; $[\\cdot,\\cdot]$ = sıra farkı.",
+        calc: "$\\hat{T}=\\hat{p}^2/2m$ için $[\\hat{x},\\hat{T}] = i\\hbar\\hat{p}/m$ olur. $\\hat{p}$ kendisiyle yer değiştirebildiğinden $[i\\hbar\\hat{p}/m, \\hat{p}] = 0$.",
+        use: "Hangi işlemlerin birbirini bozduğunu ve denklem derecesini anlamaya yarar."
+      },
+      {
+        title: "Kanonik Komütatör",
+        category: "Kuantum Mekanigi",
+        latex: "[\\hat{x}, \\hat{p}] / (i\\hbar) = \\mathbf{1}",
+        story: "'Önce yerini ölç, sonra hızını ölç' ile tersinin farkını kuantum cetveline bölüyorsun.",
+        symbols: "$\\hat{x}$ = yer; $\\hat{p}$ = momentum; $i\\hbar$ = kuantum ölçek birimi.",
+        calc: "$[\\hat{x},\\hat{p}] = i\\hbar$ olduğundan $\\frac{i\\hbar}{i\\hbar} = 1$.",
+        use: "Konum ve hızı aynı anda sonsuz hassasiyette ölçemeyeceğimizin temelidir."
+      },
+      {
+        title: "Bohr Yarıçapı Sabiti",
+        category: "Atom Fiziği",
+        latex: "\\frac{\\hbar^2}{m_e e^2 a_0} = \\mathbf{1}",
+        story: "Hidrojen atomundaki elektronun ortalama yörünge boyunu kendi formülüne bölüyorsun.",
+        symbols: "$a_0$ = Bohr yarıçapı; $m_e$ = elektron kütlesi; $e$ = elektrik yükü; $\\hbar$ = Planck sabiti.",
+        calc: "$a_0 = \\frac{\\hbar^2}{m_e e^2}$ yerine yazılırsa pay ve payda birebir sadeleşir: $1$.",
+        use: "Atom fiziğinde birim hatası yapmamak için kontrol eşitliği olarak kullanılır."
+      },
+      {
+        title: "Dirac Sabiti Oranı",
+        category: "Temel Fizik",
+        latex: "\\frac{2\\pi\\hbar}{h} = \\mathbf{1}",
+        story: "Tam tur ($2\\pi$) üzerinden yazılmış enerji sabitiyle düz sabiti karşılaştırıyorsun.",
+        symbols: "$h$ = Planck sabiti; $\\hbar = h/(2\\pi)$ = indirgenmiş Planck sabiti.",
+        calc: "$2\\pi \\cdot \\frac{h}{2\\pi} / h = 1$.",
+        use: "Derece/radyan gibi frekans ve açısal frekans dönüşümlerinde $2\\pi$ hatasını önler."
+      },
+      {
+        title: "Açısal Momentum Komütatörü",
+        category: "Kuantum Mekanigi",
+        latex: "\\frac{[\\hat{L}_x, \\hat{L}_y]}{i\\hbar \\hat{L}_z} = \\mathbf{1}",
+        story: "X ve Y ekseninde dönme sırasını değiştirmenin farkını Z eksenindeki dönüşe oranlıyorsun.",
+        symbols: "$\\hat{L}_x, \\hat{L}_y, \\hat{L}_z$ = eksenlere göre dönme (açısal momentum) işlemleri.",
+        calc: "$[\\hat{L}_x,\\hat{L}_y] = i\\hbar\\hat{L}_z$ bölündüğünde sonuç $1$ olur.",
+        use: "Topaç, molekül ve atomların 3 boyutlu dönme kurallarını doğrular."
+      },
+      {
+        title: "Vakum Yaratma Beklentisi",
+        category: "Kuantum Optiği",
+        latex: "\\langle 0 \\vert{} \\hat{a} \\hat{a}^\\dagger \\vert{} 0 \\rangle = \\mathbf{1}",
+        story: "Tamamen boş bir odaya bir ışık tanesi koyup geri almanın ortalama etkisini ölçüyorsun.",
+        symbols: "$\\vert 0\\rangle$ = boş/vakum durumu; $\\hat{a}^\\dagger$ = ekle; $\\hat{a}$ = al.",
+        calc: "$\\hat{a}^\\dagger\\vert 0\\rangle = \\vert 1\\rangle$ ve $\\langle 0\\vert \\hat{a}\\vert 1\\rangle = 1$.",
+        use: "Boş uzayın bile sıfır nokta titreşimine sahip olduğunu gösterir."
+      },
+      {
+        title: "Işık Hızı Bağıntısı",
+        category: "Elektromanyetizma",
+        latex: "c^2 \\varepsilon_0 \\mu_0 = \\mathbf{1}",
+        story: "Işık hızının karesini, boşluğun elektrik ve manyetik geçirgenliğiyle çarpıp bire eşitliyorsun.",
+        symbols: "$c$ = ışık hızı; $\\varepsilon_0$ = elektriksel geçirgenlik; $\\mu_0$ = manyetik geçirgenlik.",
+        calc: "$c = \\frac{1}{\\sqrt{\\varepsilon_0\\mu_0}} \\Rightarrow c^2\\varepsilon_0\\mu_0 = 1$.",
+        use: "Elektrik ve manyetizmanın aslında tek bir ışık dalgası olduğunu gösterir."
+      },
+      {
+        title: "Gama-Faktöriyel Oranı",
+        category: "Matematiksel Analiz",
+        latex: "\\frac{\\Gamma(n+1)}{n!} = \\mathbf{1}",
+        story: "Faktöriyelin kesirli sayılara uyarlanmış halinin, tam sayılarda bildiğimiz çarpımla aynı olduğunu kontrol ediyorsun.",
+        symbols: "$n! = 1\\cdot 2\\cdots n$; $\\Gamma(n+1)$ = Gama fonksiyonu.",
+        calc: "$n=3$ için $\\Gamma(4)=3!=6$ ve $\\frac{6}{6}=1$.",
+        use: "Olasılık dağılımlarında kesirli sayılarla çalışırken köprü kurar."
+      },
+      {
+        title: "Hata Fonksiyonu Toplamı",
+        category: "İstatistik & Analiz",
+        latex: "\\lim_{x \\to \\infty} \\operatorname{erf}(x) + \\operatorname{erfc}(0) = \\mathbf{2}",
+        story: "Çan eğrisinin (normal dağılımın) iki tamamlayıcı uç ölçümünü toplayıp tam sayı elde ediyorsun.",
+        symbols: "$\\operatorname{erf}$ = hata fonksiyonu; $\\operatorname{erfc} = 1 - \\operatorname{erf}$ = kalan kısım.",
+        calc: "$\\lim_{x\\to\\infty}\\operatorname{erf}(x) = 1$ ve $\\operatorname{erfc}(0) = 1 \\Rightarrow 1 + 1 = 2$.",
+        use: "Ölçüm hataları ve test puanı dağılımlarında toplamın doğru çıktığını doğrular."
+      },
+      {
+        title: "Üniterlik Normu",
+        category: "Kuantum Mekanigi",
+        latex: "\\frac{\\langle \\psi \\vert{} \\hat{U}^\\dagger \\hat{U} \\vert{} \\psi \\rangle}{\\langle \\psi \\vert{} \\psi \\rangle} = \\mathbf{1}",
+        story: "Bir sistemin zaman içindeki değişiminden sonra toplam olasılığının kaybolmadığını kontrol ediyorsun.",
+        symbols: "$\\hat{U}$ = zaman/kapı dönüşümü; $\\hat{U}^\\dagger$ = geri alma/eşlenik dönüşümü.",
+        calc: "$\\hat{U}^\\dagger\\hat{U} = \\hat{I}$ olduğundan pay ve payda aynı çıkar: $1$.",
+        use: "Simülasyonlarda olasılık toplamının %100 kalmasını sağlar."
+      },
+      {
+        title: "su(2) Cebri Boyutu",
+        category: "Lie Cebirleri",
+        latex: "\\dim(\\mathfrak{su}(2)) = \\mathbf{3}",
+        story: "Bir küreyi döndürmek için gereken bağımsız 'kontrol düğmesi' sayısını söylüyor.",
+        symbols: "$\\dim$ = bağımsız yön/parametre sayısı; $\\mathfrak{su}(2)$ = 2B özel dönme cebri.",
+        calc: "$2^2 - 1 = 3$ (X, Y ve Z eksenleri).",
+        use: "Spin fiziği, pusula/uydu yönelimi ve zayıf kuvvet modelinde kullanılır."
+      },
+      {
+        title: "Dirac İz Karesi",
+        category: "Parçacık Fiziği",
+        latex: "\\text{Tr}(\\gamma^0 \\gamma^0) = \\mathbf{4}",
+        story: "Elektronun görelilik matrislerinden zaman bileşeninin karesini alıp köşegenini topluyorsun.",
+        symbols: "$\\gamma^0$ = Dirac zaman matrisi; $\\text{Tr}$ = köşegen toplamı.",
+        calc: "$(\\gamma^0)^2 = I_4 \\Rightarrow 1 + 1 + 1 + 1 = 4$.",
+        use: "Parçacık çarpışma olasılıklarını hesaplarken ara kontrol adımıdır."
+      },
+      {
+        title: "Birim Matris İzi",
+        category: "Doğrusal Cebir",
+        latex: "\\text{Tr}(\\hat{I}_5) = \\mathbf{5}",
+        story: "5 satırlı ve 5 sütunlu bir birim tablonun ana köşegenindeki beş tane $1$'i topluyorsun.",
+        symbols: "$\\hat{I}_5$ = $5\\times 5$ birim matris; $\\text{Tr}$ = köşegen toplamı.",
+        calc: "$1 + 1 + 1 + 1 + 1 = 5$.",
+        use: "Sistemin kaç boyutlu bir uzayda yaşadığını hızlıca okur."
+      },
+      {
+        title: "Kütlesiz Enerji-Momentum",
+        category: "Görelilik",
+        latex: "\\frac{E}{p c} = \\mathbf{1}",
+        story: "Fotonun (ışık taneciğinin) enerjisini, momentumu ile ışık hızının çarpımına bölüyorsun.",
+        symbols: "$E$ = enerji; $p$ = momentum; $c$ = ışık hızı.",
+        calc: "Foton için $E = pc$ olduğundan $\\frac{pc}{pc} = 1$.",
+        use: "Güneş yelkeni basıncı ve lazer itkisi hesaplarında temeldir."
+      },
+      {
+        title: "Merdiven Operatörü Komütatörü",
+        category: "Kuantum Mekanigi",
+        latex: "\\frac{[\\hat{L}_z, \\hat{L}_+]}{\\hbar \\hat{L}_+} = \\mathbf{1}",
+        story: "Bir basamak yukarı çıkma işleminin, Z eksenindeki dönme farkını ölçüyor.",
+        symbols: "$\\hat{L}_z$ = Z dönüşü; $\\hat{L}_+$ = bir seviye yukarı taşıma işlemi.",
+        calc: "$[\\hat{L}_z,\\hat{L}_+] = \\hbar\\hat{L}_+$ bölündüğünde $1$ gelir.",
+        use: "Atomlardaki enerji/alt-seviye atlamalarının kuralını gösterir."
+      },
+      {
+        title: "Spin-Z Kare Toplamı",
+        category: "Kuantum Mekanigi",
+        latex: "\\langle \\uparrow \\vert \\sigma_z^2 \\vert \\uparrow \\rangle + \\langle \\downarrow \\vert \\sigma_z^2 \\vert \\downarrow \\rangle = \\mathbf{2}",
+        story: "Yukarı ve aşağı bakan iki iğnenin karesel ölçümünü toplayıp $2$ buluyorsun.",
+        symbols: "$\\vert\\uparrow\\rangle, \\vert\\downarrow\\rangle$ = iki zıt yön; $\\sigma_z$ = dikey eksen ölçümü.",
+        calc: "$1 + 1 = 2$.",
+        use: "İki yönlü bir ölçüm setinin eksiksiz olduğunu doğrular."
+      },
+      {
+        title: "su(3) Cebri Boyutu",
+        category: "Lie Cebirleri",
+        latex: "\\dim(\\mathfrak{su}(3)) = \\mathbf{8}",
+        story: "Kuarkları birbirine bağlayan 'renk yükü' simetrisinin kaç bağımsız bileşeni olduğunu gösterir.",
+        symbols: "$\\mathfrak{su}(3)$ = 3'lü simetri cebri; $\\dim$ = bağımsız sayı.",
+        calc: "$3^2 - 1 = 8$ (8 gluon türü).",
+        use: "Proton ve nötronun iç yapısını inceleyen parçacık fiziğinde kullanılır."
+      },
+      {
+        title: "so(4) Cebri Boyutu",
+        category: "Lie Cebirleri",
+        latex: "\\dim(\\mathfrak{so}(4)) = \\mathbf{6}",
+        story: "4 boyutlu bir uzayda kaç farklı dönme düzlemi seçebileceğini söyler.",
+        symbols: "$\\mathfrak{so}(4)$ = 4B yön koruyan dönmeler.",
+        calc: "$\\frac{4 \\times 3}{2} = 6$ düzlem.",
+        use: "4B geometride ve hidrojen atomunun gizli simetrilerinde görülür."
+      },
+      {
+        title: "Taban-Tavan Toplamı",
+        category: "Matematiksel Analiz",
+        latex: "\\lfloor \\pi \\rfloor + \\lceil e \\rceil = \\mathbf{6}",
+        story: "$\\pi$'yi aşağı, $e$'yi yukarı yuvarlayıp topluyorsun.",
+        symbols: "$\\lfloor \\cdot \\rfloor$ = aşağı tam sayıya yuvarla; $\\lceil \\cdot \\rceil$ = yukarı tam sayıya yuvarla.",
+        calc: "$\\pi \\approx 3.14 \\to 3$; $e \\approx 2.71 \\to 3$; $3 + 3 = 6$.",
+        use: "Kapasite ve paketleme hesaplarında tam sayı sınırlarını göstermeye yarar."
+      },
+      {
+        title: "Minkowski Metrik Karesi",
+        category: "Görelilik",
+        latex: "\\eta^{\\mu\\nu}\\eta_{\\mu\\nu} = \\mathbf{4}",
+        story: "4 boyutlu uzay-zaman cetvelinin kendiyle çarpılıp toplanmış boyut sayısıdır.",
+        symbols: "$\\eta_{\\mu\\nu}$ = düz uzay-zaman metriği; tekrarlanan indisler = toplam.",
+        calc: "$1 + 1 + 1 + 1 = 4$ boyut.",
+        use: "Görelilik tensörlerinde terim sayısını kontrol eder."
+      },
+      {
+        title: "Fock Sayısı Oranı",
+        category: "Kuantum Optiği",
+        latex: "\\frac{\\langle 3 \\vert \\hat{a}^\\dagger \\hat{a} \\vert 3 \\rangle}{\\langle 1 \\vert \\hat{a}^\\dagger \\hat{a} \\vert 1 \\rangle} = \\mathbf{3}",
+        story: "3 fotonlu bir paketin ışık sayısını, 1 fotonlu pakete bölüyorsun.",
+        symbols: "$\\hat{a}^\\dagger\\hat{a}$ = foton/parçacık sayma işlemi; $\\vert 3\\rangle, \\vert 1\\rangle$ = durumlar.",
+        calc: "$\\frac{3}{1} = 3$.",
+        use: "Dedektörlerin doğrusal tepkisini test etmek için kullanılır."
+      },
+      {
+        title: "Basel Problemi Oranı",
+        category: "Sayılar Kuramı",
+        latex: "\\frac{\\zeta(2)}{\\pi^2 / 6} = \\mathbf{1}",
+        story: "Sonsuz karelerin tersleri toplamını ($1 + \\frac{1}{4} + \\frac{1}{9} + \\cdots$) $\\pi^2/6$ ile karşılaştırıyorsun.",
+        symbols: "$\\zeta(2)$ = sonsuz ters-kare toplamı; $\\pi$ = pi sayısı.",
+        calc: "$\\zeta(2) = \\frac{\\pi^2}{6} \\Rightarrow \\frac{\\pi^2/6}{\\pi^2/6} = 1$.",
+        use: "Sonsuz serilerin tam değerini doğrulayan klasik bir testtir."
+      },
+      {
+        title: "Dönüş Matrisi Determinantı",
+        category: "Doğrusal Cebir",
+        latex: "\\det(e^{i\\boldsymbol{\\theta}\\cdot\\mathbf{J}}) = \\mathbf{1}",
+        story: "Bir nesneyi döndürdüğünde hacminin ve iç-dış yönünün bozulmadığını söyler.",
+        symbols: "$\\det$ = hacim/alan ölçek çarpanı; $e^{i\\boldsymbol{\\theta}\\cdot\\mathbf{J}}$ = dönme işlemi.",
+        calc: "Saf dönmede ölçek çarpanı $1$'dir.",
+        use: "3B grafik, robotik ve fizik simülasyonlarında 'esneme olmadan dönme' kontrolüdür."
+      },
+      {
+        title: "Hamiltonyen Öz-Komütatörü",
+        category: "Kuantum Mekanigi",
+        latex: "\\frac{\\langle \\psi \\vert{} [\\hat{H}, \\hat{H}] \\vert{} \\psi \\rangle}{\\hbar} = \\mathbf{0}",
+        story: "Enerji ölçümünün kendisiyle sıra farkına bakıyorsun; fark sıfırdır.",
+        symbols: "$\\hat{H}$ = toplam enerji (Hamiltonyen) işlemi; $[\\hat{H},\\hat{H}] = \\hat{H}^2 - \\hat{H}^2$.",
+        calc: "$\\frac{0}{\\hbar} = 0$.",
+        use: "Bir büyüklüğün kendisiyle her zaman uyumlu olduğunu gösterir."
+      },
+      {
+        title: "Fibonacci OBEB",
+        category: "Sayılar Kuramı",
+        latex: "\\gcd(F_{12}, F_{18}) = \\mathbf{8}",
+        story: "12. ve 18. Fibonacci sayısını tam bölen en büyük ortak sayıyı buluyorsun.",
+        symbols: "$F_n$ = Fibonacci dizisi; $\\gcd$ = en büyük ortak bölen.",
+        calc: "$\\gcd(F_m,F_n)=F_{\\gcd(m,n)}$ kuralıyla $\\gcd(12,18)=6$ ve $F_6=8$. Sağlama: $F_{12}=144$, $F_{18}=2584$, $\\gcd(144,2584)=8$.",
+        use: "Ortak ritim/periyot ve şifreleme analizlerinde ortak bölen bulmaya yarar."
+      },
+      {
+        title: "Rydberg Enerji Oranı",
+        category: "Atom Fiziği",
+        latex: "\\frac{R_\\infty \\cdot hc}{E_R} = \\mathbf{1}",
+        story: "Hidrojenin temel enerji birimini kendi tanımına bölüyorsun.",
+        symbols: "$R_\\infty$ = Rydberg sabiti; $h$ = Planck; $c$ = ışık hızı; $E_R$ = Rydberg enerjisi.",
+        calc: "Pay ve payda aynı enerjiye eşit olduğundan oran $1$'dir.",
+        use: "Spektroskopide dalga boyu ile elektron enerjisini hatasız çevirir."
+      },
+      {
+        title: "Manyetik Akı Kuantumu",
+        category: "Yoğun Madde Fiziği",
+        latex: "\\frac{\\Phi_0}{h/(2e)} = \\mathbf{1}",
+        story: "Süperiletken halkadan geçebilecek en küçük manyetik paketini kendi formülüne bölüyorsun.",
+        symbols: "$\\Phi_0$ = manyetik akı kuantumu; $e$ = elektron yükü.",
+        calc: "$\\Phi_0 = \\frac{h}{2e} \\Rightarrow \\frac{\\Phi_0}{\\Phi_0} = 1$.",
+        use: "MRI/SQUID gibi çok hassas manyetik sensörlerin kalibrasyonunda kullanılır."
+      },
+      {
+        title: "Euler Karakteristiği",
+        category: "Topoloji",
+        latex: "\\chi(S^2) = \\mathbf{2}",
+        story: "Bir futbol topunun köşe, kenar ve yüz sayısından yapılan sihirli sayıyı buluyorsun.",
+        symbols: "$S^2$ = küre yüzeyi; $\\chi = V - E + F$ (köşe - kenar + yüz).",
+        calc: "Küp için $8 - 12 + 6 = 2$.",
+        use: "Yüzeylerin şişirilerek birbirine dönüştürülüp dönüştürülemeyeceğini test eder."
+      },
+      {
+        title: "İz Katı Oranı",
+        category: "Doğrusal Cebir",
+        latex: "\\operatorname{tr}(\\hat{I} + \\hat{I} + \\hat{I}) / \\operatorname{tr}(\\hat{I}) = \\mathbf{3}",
+        story: "Üç tane özdeş matrisin toplam izini, bir tanesinin izine bölüyorsun.",
+        symbols: "$\\operatorname{tr}$ = köşegen toplamı; $\\hat{I}$ = birim matris.",
+        calc: "$\\frac{3 \\cdot \\operatorname{tr}(\\hat{I})}{\\operatorname{tr}(\\hat{I})} = 3$.",
+        use: "Toplama işleminin matris iziyle uyumlu çalıştığını gösterir."
+      },
+      {
+        title: "Oktonyon-Kuaterniyon Farkı",
+        category: "Soyut Cebir",
+        latex: "\\dim(\\operatorname{Im}(\\mathbb{O})) - \\dim(\\operatorname{Im}(\\mathbb{H})) = \\mathbf{4}",
+        story: "8 boyutlu sayıların sanal kısmıyla 4 boyutlu sayıların sanal kısmı arasındaki farkı alır.",
+        symbols: "$\\mathbb{O}$ = oktonyonlar; $\\mathbb{H}$ = kuaterniyonlar; $\\operatorname{Im}$ = sanal kısım.",
+        calc: "Oktonyonlarda $7$, kuaterniyonlarda $3$ sanal birim vardır: $7 - 3 = 4$.",
+        use: "Sayı sistemlerinin ne kadar genişleyebileceğini sınıflandırır."
+      },
+      {
+        title: "Sanal Kuaterniyon Boyutu",
+        category: "Soyut Cebir",
+        latex: "\\dim(\\operatorname{Im}(\\mathbb{H})) = \\mathbf{3}",
+        story: "Kuaterniyonların 'yön/sanal' kısmında kaç tane bağımsız eksen olduğunu söyler.",
+        symbols: "$\\mathbb{H}$ = kuaterniyonlar; $\\operatorname{Im}$ = sanal eksenler.",
+        calc: "$i, j, k$ olmak üzere $3$ eksen vardır.",
+        use: "Uçak, dron ve oyun motorlarında gimbal-lock olmadan dönüş sağlar."
+      },
+      {
+        title: "Öklid Uzayı Boyutu",
+        category: "Geometri",
+        latex: "\\dim(\\mathbb{R}^3) = \\mathbf{3}",
+        story: "Günlük hayatta yaşadığımız odanın en, boy ve yükseklik sayısını söyler.",
+        symbols: "$\\mathbb{R}^3$ = 3 boyutlu reel uzay; $\\dim$ = boyut.",
+        calc: "3 dik eksen $\\Rightarrow 3$.",
+        use: "Mühendislik, mimarlık ve navigasyonun temel uzayıdır."
+      },
+      {
+        title: "Pauli Matrisleri Kardinalitesi",
+        category: "Kuantum Bilgi",
+        latex: "\\operatorname{card}(\\{\\sigma_x, \\sigma_y, \\sigma_z\\}) = \\mathbf{3}",
+        story: "Temel Pauli matrisleri kutusunda kaç tane matris olduğunu sayıyorsun.",
+        symbols: "$\\operatorname{card}$ = kümedeki eleman sayısı.",
+        calc: "$\\{\\sigma_x, \\sigma_y, \\sigma_z\\}$ kümesinde $3$ eleman vardır.",
+        use: "Bloch küresindeki 3 ekseni temsil eder."
+      },
+      {
+        title: "Projektif Uzay Boyutu",
+        category: "Cebirsel Geometri",
+        latex: "\\dim(\\mathbb{P}(\\mathbb{R}^6)) = \\mathbf{5}",
+        story: "Orijinden geçen doğruları tek bir nokta saydığında 6B uzayın 5B göründüğünü söyler.",
+        symbols: "$\\mathbb{P}(\\mathbb{R}^6)$ = reel projektif uzay.",
+        calc: "$6 - 1 = 5$.",
+        use: "Kamera perspektifi ve bilgisayarlı görmede kullanılır."
+      },
+      {
+        title: "Einstein Alan Oranı",
+        category: "Genel Görelilik",
+        latex: "\\frac{G_{\\mu\\nu} + \\Lambda g_{\\mu\\nu}}{T_{\\mu\\nu}} \\cdot \\frac{c^4}{8\\pi G} = \\mathbf{1}",
+        story: "Uzay-zaman eğriliğini, içindeki madde-enerji yoğunluğuna oranlayıp sabitlerle dengeliyorsun.",
+        symbols: "$G_{\\mu\\nu}$ = eğrilik; $\\Lambda$ = karanlık enerji sabiti; $T_{\\mu\\nu}$ = enerji-madde.",
+        calc: "Denklemin iki yanı eşit olduğundan oran $1$'dir.",
+        use: "Kara delik, GPS zaman düzeltmesi ve evrenin genişlemesi modellerinde temeldir."
+      },
+      {
+        title: "Metrik İmza Değeri",
+        category: "Diferansiyel Geometri",
+        latex: "\\operatorname{sgn}(\\eta_{\\mu\\nu}) = \\mathbf{-2}",
+        story: "Uzay-zaman cetvelindeki artı ve eksi işaretlerin net toplamıdır.",
+        symbols: "$\\operatorname{sgn}$ = işaret toplamı; $\\eta_{\\mu\\nu}$ = Minkowski metriği.",
+        calc: "$(+1) + (-1) + (-1) + (-1) = -2$.",
+        use: "Zaman ile uzay yönlerinin işaret kuralını belirtir."
+      },
+      {
+        title: "Manyetik Sapma",
+        category: "Elektromanyetizma",
+        latex: "\\nabla \\cdot \\mathbf{B} = \\mathbf{0}",
+        story: "Mıknatısı ortadan ikiye bölsen bile her parçanın hem kuzeyi hem güneyi olur; tek başına 'kuzey kutbu' çıkmaz.",
+        symbols: "$\\mathbf{B}$ = manyetik alan; $\\nabla\\cdot$ = dışa/içe taşma (diverjans).",
+        calc: "Kapalı yüzeyden net manyetik akı $0$ olduğundan diverjans $0$'dır.",
+        use: "Manyetik alan çizgilerinin kapalı halka oluşturduğunu garanti eder."
+      },
+      {
+        title: "Vakum Empedansı Oranı",
+        category: "Elektromanyetizma",
+        latex: "\\frac{Z_0}{\\mu_0 c} = \\mathbf{1}",
+        story: "Boş uzayın elektromanyetik dalgalara gösterdiği doğal direnci formülüne bölüyorsun.",
+        symbols: "$Z_0$ = vakum empedansı ($\\approx 377\\,\\Omega$); $\\mu_0$ = geçirgenlik; $c$ = ışık hızı.",
+        calc: "$Z_0 = \\mu_0 c \\Rightarrow \\frac{Z_0}{\\mu_0 c} = 1$.",
+        use: "Anten ve kablo empedans uyumlamasında kullanılır."
+      },
+      {
+        title: "Su Nokta Grubu Mertebesi",
+        category: "Kimya & Simetri",
+        latex: "\\operatorname{ord}(\\mathcal{G}_{\\text{Su}}) = \\mathbf{4}",
+        story: "Bir su molekülünü bozmadan yapabileceğin temel simetri hareketlerinin sayısıdır.",
+        symbols: "$\\operatorname{ord}$ = gruptaki işlem sayısı; $\\mathcal{G}_{\\text{Su}}$ = suyun simetri grubu.",
+        calc: "Hiç yapmama, 180° döndürme ve iki ayna yansıması $\\Rightarrow 4$.",
+        use: "Moleküllerin kızılötesi/spektrum çizgilerini tahmin etmede kullanılır."
+      },
+      {
+        title: "Elektrik Yükü İşareti",
+        category: "Elektromanyetizma",
+        latex: "\\operatorname{sgn}(Q_{\\text{p}} \\cdot Q_{\\text{e}}) = \\mathbf{-1}",
+        story: "Artı yüklü proton ile eksi yüklü elektronun çarpımının işaretidir.",
+        symbols: "$Q_{\\text{p}}$ = proton yükü (+); $Q_{\\text{e}}$ = elektron yükü (-).",
+        calc: "$(+) \\times (-) \\Rightarrow -1$.",
+        use: "Eksi işaret çekim kuvvetini gösterir; atomun bir arada kalmasını açıklar."
+      },
+      {
+        title: "Reynolds Sayısı Özdeşliği",
+        category: "Akışkanlar Mekaniği",
+        latex: "\\operatorname{Re} \\cdot \\frac{\\mu}{\\rho u L} = \\mathbf{1}",
+        story: "Akışın 'çalkantılı mı yoksa sakin mi' olduğunu söyleyen Reynolds sayısını kendi tanımının tersiyle çarpıyorsun.",
+        symbols: "$\\operatorname{Re}$ = Reynolds sayısı; $\\rho$ = yoğunluk; $u$ = hız; $L$ = uzunluk; $\\mu$ = viskozite.",
+        calc: "$\\frac{\\rho u L}{\\mu} \\cdot \\frac{\\mu}{\\rho u L} = 1$.",
+        use: "Rüzgar tüneli ve boru hattı ölçeklendirmesinde kullanılır."
+      },
+      {
+        title: "DFT Operatör Normu",
+        category: "Sinyal İşleme",
+        latex: "\\Vert{}\\hat{U}_{\\text{DFT}}\\Vert{}_{\\text{op}} = \\mathbf{1}",
+        story: "Bir ses veya sinyali frekanslara ayırırken toplam enerjisini büyütüp küçültmediğini ölçer.",
+        symbols: "$\\hat{U}_{\\text{DFT}}$ = ayrık Fourier dönüşümü; $\\Vert\\cdot\\Vert_{\\text{op}}$ = en büyük genlik çarpanı.",
+        calc: "Enerji korunduğu için maksimum çarpan $1$'dir.",
+        use: "MP3/JPEG sıkıştırma ve ses filtrelemede sayısal kararlılık sağlar."
+      },
+      {
+        title: "Dirac Delta Dönüşümü",
+        category: "Sinyal İşleme",
+        latex: "\\mathcal{F}\\{\\delta(t)\\} = \\mathbf{1}",
+        story: "Tek bir anlık 'çıt' darbesinin tüm frekanslarda eşit güçte duyulduğunu söyler.",
+        symbols: "$\\delta(t)$ = anlık birim darbe; $\\mathcal{F}$ = Fourier dönüşümü.",
+        calc: "$\\int \\delta(t) e^{-i\\omega t}\\,dt = 1$.",
+        use: "Hoparlör, mikrofon ve devrelerin frekans cevabını ölçmede kullanılır."
+      },
+      {
+        title: "Doğruluk Değeri",
+        category: "Mantık",
+        latex: "\\llbracket \\top \\rrbracket = \\mathbf{1}",
+        story: "Mantıktaki 'her zaman doğru' ifadesini bilgisayardaki $1$ (açık/TRUE) değerine çevirir.",
+        symbols: "$\\top$ = doğruluk; $\\llbracket \\cdot \\rrbracket$ = anlam/değer parantezi.",
+        calc: "Doğru önerme $\\to 1$.",
+        use: "Koşul ifadeleri, devre tasarımı ve veritabanı sorgularında temeldir."
+      },
+      {
+        title: "Yanlışlık Değeri",
+        category: "Mantık",
+        latex: "\\llbracket \\bot \\rrbracket = \\mathbf{0}",
+        story: "Mantıktaki 'her zaman yanlış' ifadesini bilgisayardaki $0$ (kapalı/FALSE) değerine çevirir.",
+        symbols: "$\\bot$ = yanlışlık; $\\llbracket \\cdot \\rrbracket$ = değer parantezi.",
+        calc: "Yanlış önerme $\\to 0$.",
+        use: "Mantık kapıları ve programlama koşullarında kullanılır."
+      },
+      {
+        title: "Örnek Uzay Olasılığı",
+        category: "Olasılık",
+        latex: "\\mathbb{P}(\\Omega) = \\mathbf{1}",
+        story: "Zar atınca 1'den 6'ya kadar bir sayı gelme olasılığı %100'dür.",
+        symbols: "$\\Omega$ = tüm olası sonuçlar; $\\mathbb{P}$ = olasılık.",
+        calc: "Kesin olayın olasılığı $1$.",
+        use: "Olasılık hesaplarının toplamının taşmamasını sağlar."
+      },
+      {
+        title: "Boş Küme Olasılığı",
+        category: "Olasılık",
+        latex: "\\mathbb{P}(\\emptyset) = \\mathbf{0}",
+        story: "Hilesiz bir zarda '7 gelme' olasılığı sıfırdır.",
+        symbols: "$\\emptyset$ = boş küme (imkânsız olay); $\\mathbb{P}$ = olasılık.",
+        calc: "İmkânsız olayın olasılığı $0$.",
+        use: "Olmayan durumlara olasılık payı ayrılmamasını sağlar."
+      },
+      {
+        title: "Kuvvet Kümesi Kardinalitesi",
+        category: "Küme Kuramı",
+        latex: "\\operatorname{card}(\\mathcal{P}(\\mathcal{P}(\\mathcal{P}(\\emptyset)))) = \\mathbf{4}",
+        story: "Boş bir kutudan başlayıp 'tüm alt kümelerinin kutusu' işlemini üç kez uygularsın.",
+        symbols: "$\\mathcal{P}(A)$ = $A$'nın tüm alt kümeleri; $\\operatorname{card}$ = eleman sayısı.",
+        calc: "$0 \\to 1 \\to 2 \\to 4$ (her adımda $2^k$ alınır).",
+        use: "Küme kuramında üstel büyümeyi ve mantık modellerini incelemeye yarar."
+      },
+      {
+        title: "Kritik Nokta Gradyanı",
+        category: "Optimizasyon",
+        latex: "\\nabla f(x^*) = \\mathbf{0}",
+        story: "Bir tepenin tam zirvesinde veya çukurun tam dibinde eğim düzleşir (sıfır olur).",
+        symbols: "$\\nabla f$ = eğim/gradyan vektörü; $x^*$ = aday tepe veya çukur noktası.",
+        calc: "Tüm yönlerde türev $0$ ise $\\nabla f(x^*) = (0,0,\\dots,0)$.",
+        use: "Yapay zeka eğitimi, maliyet düşürme ve mühendislik optimizasyonunda kullanılır."
+      },
+      {
+        title: "Hodge Yıldız Özdeşliği",
+        category: "Diferansiyel Geometri",
+        latex: "\\star(\\star \\mathbf{1})\\big\\vert{}_{\\mathbb{R}^n} = \\mathbf{1}",
+        story: "Geometrik bir 'dik eşleme' işlemini iki kez üst üste yapınca başa dönüyorsun.",
+        symbols: "$\\star$ = Hodge yıldız işlemi; $\\mathbf{1}$ = sabit 0-form.",
+        calc: "İki uygulama işaret değiştirmezse $\\star(\\star \\mathbf{1}) = \\mathbf{1}$.",
+        use: "Elektromanyetizma ve eğri yüzeylerde integralleri sadeleştirir."
+      },
+      {
+        title: "Serbest Grup Derecesi",
+        category: "Soyut Cebir",
+        latex: "\\operatorname{rank}(\\mathbb{Z} \\oplus \\mathbb{Z} \\oplus \\mathbb{Z}) = \\mathbf{3}",
+        story: "Tam sayı adımlarla ileri-geri, sağ-sol, yukarı-aşağı gidebileceğin ızgaranın boyutudur.",
+        symbols: "$\\mathbb{Z}$ = tam sayılar; $\\operatorname{rank}$ = bağımsız adım sayısı.",
+        calc: "3 adet $\\mathbb{Z}$ yan yana $\\Rightarrow 3$.",
+        use: "Kristal kafesler ve topolojik delik sayımlarında kullanılır."
+      },
+      {
+        title: "Homomorfizma Grubu",
+        category: "Soyut Cebir",
+        latex: "\\operatorname{Hom}_{\\mathbb{Z}}(\\mathbb{Z}/2\\mathbb{Z},\\, \\mathbb{Z}/3\\mathbb{Z}) = \\mathbf{0}",
+        story: "2'lik saat düzenindeki sayıları, 3'lük saat düzenine yapıyı bozmadan taşıyamazsın; tek yol hepsini 0'a göndermektir.",
+        symbols: "$\\mathbb{Z}/2\\mathbb{Z}$ = mod 2; $\\mathbb{Z}/3\\mathbb{Z}$ = mod 3; $\\operatorname{Hom}$ = yapı koruyan eşlemeler.",
+        calc: "2 ve 3 aralarında asal olduğundan yalnızca sıfır eşlemesi kalır.",
+        use: "İki cebirsel yapının birbiriyle uyumlu olup olmadığını test eder."
+      },
+      {
+        title: "Levi-Civita Kasılması",
+        category: "Tensör Analizi",
+        latex: "\\varepsilon_{ijk}\\varepsilon^{ijk} = \\mathbf{6}",
+        story: "3 boyutlu yön işaret tablosunun tüm olası kombinasyonlarının karesel toplamıdır.",
+        symbols: "$\\varepsilon_{ijk}$ = yön/permütasyon işareti ($+1, -1, 0$).",
+        calc: "$3! = 6$ tane sıfır olmayan yön permütasyonu vardır.",
+        use: "Vektör çarpımı ve çapraz çarpım formüllerini hızla kanıtlar."
+      },
+      {
+        title: "Cisim Genişleme Derecesi",
+        category: "Soyut Cebir",
+        latex: "[ \\mathbb{C} : \\mathbb{R} ] = \\mathbf{2}",
+        story: "Karmaşık sayıları yazmak için reel sayıların yanına 1 tane daha birim ($i$) eklemen gerekir.",
+        symbols: "$\\mathbb{C}$ = karmaşık sayılar; $\\mathbb{R}$ = reel sayılar; $[\\cdot:\\cdot]$ = genişleme derecesi.",
+        calc: "$1$ ve $i$ olmak üzere $2$ bileşen.",
+        use: "Denklemlerin hangi sayı kümesinde çözülebileceğini gösterir."
+      },
+      {
+        title: "Torus Cinsi",
+        category: "Topoloji",
+        latex: "\\operatorname{genus}(T^2) = \\mathbf{1}",
+        story: "Bir simidin (torusun) kaç tane deliği olduğunu söyler.",
+        symbols: "$T^2$ = simit yüzeyi; $\\operatorname{genus}$ = delik/kulp sayısı.",
+        calc: "Tek delik $\\Rightarrow 1$.",
+        use: "Yüzeyleri delik sayısına göre gruplamaya yarar."
+      },
+      {
+        title: "Kromatik Sayı",
+        category: "Çizge Kuramı",
+        latex: "\\chi(K_4) = \\mathbf{4}",
+        story: "4 kişinin hepsi birbiriyle komşuysa, kimse yanındakine aynı rengi vermesin diye en az 4 renk gerekir.",
+        symbols: "$K_4$ = 4 köşeli tam ağ; $\\chi$ = en az renk sayısı.",
+        calc: "4 düğüm birbirine bağlı $\\Rightarrow 4$ farklı renk.",
+        use: "Sınav takvimi, Wi-Fi kanal seçimi ve harita boyamada çakışmayı önler."
+      },
+      {
+        title: "Catalan Sayısı",
+        category: "Kombinatorik",
+        latex: "C_3 = \\mathbf{5}",
+        story: "3 çift parantezi '()()()', '(())()', '(()())', '()(())', '((()))' şeklinde kaç farklı geçerli yolla açıp kapatabileceğini söyler.",
+        symbols: "$C_n$ = $n$. Catalan sayısı.",
+        calc: "$\\frac{1}{4}\\binom{6}{3} = 5$.",
+        use: "Derleyicilerde sözdizimi kontrolü ve ikili ağaç sayımında kullanılır."
+      },
+      {
+        title: "Bell Sayısı",
+        category: "Kombinatorik",
+        latex: "B_3 = \\mathbf{5}",
+        story: "3 farklı elmayı kaç farklı şekilde gruplara ayırabileceğini gösterir.",
+        symbols: "$B_n$ = $n$ elemanlı kümenin bölünme sayısı.",
+        calc: "$\\{1,2,3\\}$, $\\{1,2\\}\\{3\\}$, $\\{1,3\\}\\{2\\}$, $\\{2,3\\}\\{1\\}$, $\\{1\\}\\{2\\}\\{3\\} \\Rightarrow 5$.",
+        use: "Veri kümeleme ve küme bölünmesi problemlerinde çıkar."
+      },
+      {
+        title: "Birim Matris Kalıcısı",
+        category: "Doğrusal Cebir",
+        latex: "\\operatorname{perm}(I_n) = \\mathbf{1}",
+        story: "Birim eşleşme tablosunda eksi işaret koymadan tüm eşleşmeleri topluyorsun.",
+        symbols: "$\\operatorname{perm}$ = işaretsiz determinant benzeri toplam; $I_n$ = birim matris.",
+        calc: "Yalnızca ana köşegen $1$ verir.",
+        use: "Eşleştirme sayımı ve doğrusal optik hesaplarında kullanılır."
+      },
+      {
+        title: "Köşegen İmza",
+        category: "Doğrusal Cebir",
+        latex: "\\operatorname{sgn}\\bigl(\\operatorname{diag}(1, -1, -1, -1)\\bigr) = \\mathbf{-2}",
+        story: "Köşegendeki artı ve eksi sayıların net farkını alır.",
+        symbols: "$\\operatorname{diag}$ = köşegen matris; $\\operatorname{sgn}$ = işaret farkı.",
+        calc: "$1 + (-1) + (-1) + (-1) = -2$.",
+        use: "Karesel formların yön/işaret yapısını özetler."
+      },
+      {
+        title: "t-Adik Değerleme",
+        category: "Cebirsel Geometri",
+        latex: "\\operatorname{val}_t(t^4) = \\mathbf{4}",
+        story: "$t^4$ ifadesinin içinde kaç tane $t$ çarpanı olduğunu sayar.",
+        symbols: "$\\operatorname{val}_t$ = $t$ kuvveti derecesi.",
+        calc: "$t^4$ için üs doğrudan $4$'tür.",
+        use: "Bir fonksiyonun sıfır veya kutup şiddetini ölçer."
+      },
+      {
+        title: "Kompleks İndeks",
+        category: "Kompleks Analiz",
+        latex: "\\operatorname{ind}_{\\mathbb{C}}(z,\\,0) = \\mathbf{1}",
+        story: "Bir ipi $0$ noktasının etrafında bir tam tur doladığında kaç kez sardığını söyler.",
+        symbols: "$\\operatorname{ind}_{\\mathbb{C}}$ = sarım sayısı; $0$ = merkez nokta.",
+        calc: "Saat yönünün tersi tek tur $\\Rightarrow 1$.",
+        use: "Kontrol mühendisliğinde sistem kararlılığı (Nyquist) testinde kullanılır."
+      },
+      {
+        title: "Tor Fonktörü Boyutu",
+        category: "Homolojik Cebir",
+        latex: "\\operatorname{Tor}_1^{\\mathbb{Z}}(\\mathbb{Z}/2\\mathbb{Z},\\, \\mathbb{Z}/2\\mathbb{Z}) \\cong \\mathbb{Z}/2\\mathbb{Z} \\implies \\dim_{\\mathbb{F}_2}\\!\\bigl(\\operatorname{Tor}_1^{\\mathbb{Z}}(\\mathbb{Z}/2\\mathbb{Z},\\mathbb{Z}/2\\mathbb{Z})\\bigr) = \\mathbf{1}",
+        story: "İki mod-2 grubun çarpımındaki 'burulma/esneklik' bileşeninin tek boyutlu olduğunu gösterir.",
+        symbols: "$\\operatorname{Tor}_1$ = burulma ölçüsü; $\\dim_{\\mathbb{F}_2}$ = mod-2 vektör boyutu.",
+        calc: "$\\mathbb{Z}/2\\mathbb{Z}$ tek üreteçli olduğundan boyut $1$'dir.",
+        use: "Topolojik uzayların homoloji gruplarını birleştirirken hata payını ölçer."
+      },
+      {
+        title: "Çeyrekler Arası Aralık",
+        category: "İstatistik",
+        latex: "\\operatorname{IQR}(\\{7, 7, 7, 7\\}) = \\mathbf{0}",
+        story: "Ortadaki %50'lik verinin ne kadar geniş alana yayıldığını ölçer; hepsi 7 ise yayılım 0'dır.",
+        symbols: "$\\operatorname{IQR} = Q_3 - Q_1$ (üst çeyrek - alt çeyrek).",
+        calc: "$7 - 7 = 0$.",
+        use: "Aykırı değerlerden etkilenmeyen sağlam dağılım genişliği verir."
+      },
+      {
+        title: "Boş Küme Morfizmleri",
+        category: "Kategori Kuramı",
+        latex: "\\lvert\\operatorname{Mor}_{\\mathbf{Set}}(\\emptyset, \\emptyset)\\rvert = \\mathbf{1}",
+        story: "Boş kümeden yine boş kümeye kaç farklı fonksiyon yazılabileceğini sayar.",
+        symbols: "$\\emptyset$ = boş küme; $\\operatorname{Mor}_{\\mathbf{Set}}(A,B)$ = $A$'dan $B$'ye fonksiyonlar; $\\lvert\\cdot\\rvert$ = eleman sayısı.",
+        calc: "Yalnızca boş fonksiyon (aynı zamanda birim morfizm) vardır $\\Rightarrow 1$.",
+        use: "Soyut modellemelerde sınır durumlarını test eder."
+      },
+      {
+        title: "Galois Grubu Derecesi",
+        category: "Soyut Cebir",
+        latex: "\\lvert\\operatorname{Gal}(\\mathbb{C}/\\mathbb{R})\\rvert = \\mathbf{2}",
+        story: "Karmaşık sayılarda $+i$ ile $-i$'yi yer değiştiren simetri sayısını söyler.",
+        symbols: "$\\operatorname{Gal}(\\mathbb{C}/\\mathbb{R})$ = eşlenik simetri grubu; $\\lvert\\cdot\\rvert$ = gruptaki eleman sayısı.",
+        calc: "Olduğu gibi bırakma + eşlenik alma ($a+bi \\leftrightarrow a-bi$) $\\Rightarrow 2$.",
+        use: "Polinom köklerinin simetrilerini ve cebirsel çözülebilirliği inceler."
+      },
+      {
+        title: "Nilpotentlik İndeksi",
+        category: "Doğrusal Cebir",
+        latex: "\\operatorname{nil}(I_n - I_n) = \\mathbf{1}",
+        story: "Sıfır matrisin kaç adımda sıfıra indiğini gösteren etiket/notasyon örneğidir.",
+        symbols: "$I_n - I_n$ = sıfır matris; $\\operatorname{nil}$ = sıfırlanma adımı.",
+        calc: "Doğrudan sıfır olduğundan tek adımda $1$ kabulü yazılmıştır.",
+        use: "Matris sınıflandırmasında referans notu olarak kullanılır."
+      },
+      {
+        title: "İmajiner Birim Karesi",
+        category: "Karmaşık Sayılar",
+        latex: "i^2 = \\mathbf{-1}",
+        story: "Karesi $-1$ olan özel sayı biriminin temel tanımıdır.",
+        symbols: "$i$ = sanal birim ($\\sqrt{-1}$).",
+        calc: "$i \\cdot i = -1$.",
+        use: "Alternatif akım, sinyal işleme ve kuantum dalga fonksiyonlarında vazgeçilmezdir."
+      }
+    ];
+
+    const grid = document.getElementById('grid');
+    const searchInput = document.getElementById('searchInput');
+    const clearSearch = document.getElementById('clearSearch');
+    const countBadge = document.getElementById('countBadge');
+    const emptyState = document.getElementById('emptyState');
+    const copyAllBtn = document.getElementById('copyAllBtn');
+    const toast = document.getElementById('toast');
+    const toastText = document.getElementById('toastText');
+
+    // Modal elemanları
+    const explainModal = document.getElementById('explainModal');
+    const modalPanel = document.getElementById('modalPanel');
+    const modalTitle = document.getElementById('modalTitle');
+    const modalCategory = document.getElementById('modalCategory');
+    const modalEquation = document.getElementById('modalEquation');
+    const modalStory = document.getElementById('modalStory');
+    const modalSymbols = document.getElementById('modalSymbols');
+    const modalCalc = document.getElementById('modalCalc');
+    const modalUse = document.getElementById('modalUse');
+    const closeModalBtn = document.getElementById('closeModalBtn');
+    const modalCopyBtn = document.getElementById('modalCopyBtn');
+
+    let visibleEquations = equations.map(item => item.latex);
+    let activeEquation = null;
+    let toastTimer = null;
+
+    function showToast(message) {
+      toastText.textContent = message;
+      toast.classList.remove('opacity-0', 'translate-y-2');
+      toast.classList.add('opacity-100', 'translate-y-0');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('opacity-100', 'translate-y-0');
+        toast.classList.add('opacity-0', 'translate-y-2');
+      }, 1800);
+    }
+
+    async function copyToClipboard(text) {
+      try {
+        if (navigator.clipboard && window.isSecureContext) {
+          await navigator.clipboard.writeText(text);
+          return true;
+        }
+      } catch (_) {}
+
+      try {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.setAttribute('readonly', '');
+        ta.style.position = 'fixed';
+        ta.style.top = '-9999px';
+        ta.style.left = '-9999px';
+        document.body.appendChild(ta);
+        ta.select();
+        ta.setSelectionRange(0, ta.value.length);
+        const ok = document.execCommand('copy');
+        document.body.removeChild(ta);
+        return ok;
+      } catch (_) {
+        return false;
+      }
+    }
+
+    function typesetMath(target = grid) {
+      if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+        window.MathJax.typesetClear([target]);
+        return window.MathJax.typesetPromise([target]).catch(() => {});
+      }
+      return Promise.resolve();
+    }
+
+    function openExplainModal(item) {
+      activeEquation = item;
+      modalTitle.textContent = item.title;
+      modalCategory.textContent = item.category;
+      modalEquation.textContent = `$$${item.latex}$$`;
+      modalStory.textContent = item.story;
+      modalSymbols.textContent = item.symbols;
+      modalCalc.textContent = item.calc;
+      modalUse.textContent = item.use;
+
+      explainModal.classList.remove('hidden');
+      explainModal.classList.add('flex');
+      requestAnimationFrame(() => {
+        explainModal.classList.remove('opacity-0');
+        modalPanel.classList.remove('opacity-0', 'scale-[0.98]');
+        modalPanel.classList.add('opacity-100', 'scale-100');
+      });
+
+      typesetMath(modalPanel);
+    }
+
+    function closeExplainModal() {
+      if (explainModal.classList.contains('hidden')) return;
+      explainModal.classList.add('opacity-0');
+      modalPanel.classList.remove('opacity-100', 'scale-100');
+      modalPanel.classList.add('opacity-0', 'scale-[0.98]');
+      setTimeout(() => {
+        explainModal.classList.add('hidden');
+        explainModal.classList.remove('flex');
+        activeEquation = null;
+      }, 180);
+    }
+
+    function renderCards(filter = '') {
+      const q = filter.trim().toLowerCase();
+      const items = equations.filter(item =>
+        !q ||
+        item.title.toLowerCase().includes(q) ||
+        item.category.toLowerCase().includes(q) ||
+        item.latex.toLowerCase().includes(q)
+      );
+
+      visibleEquations = items.map(i => i.latex);
+      grid.innerHTML = '';
+
+      countBadge.textContent = q
+        ? `${items.length} / ${equations.length} Denklem`
+        : `Toplam ${equations.length} Denklem`;
+
+      if (items.length === 0) {
+        emptyState.classList.remove('hidden');
+        return;
+      }
+      emptyState.classList.add('hidden');
+
+      const fragment = document.createDocumentFragment();
+
+      items.forEach(item => {
+        const card = document.createElement('article');
+        card.className = 'eq-card bg-white border border-slate-200/90 rounded-2xl p-5 flex flex-col justify-between min-h-[176px] shadow-[0_1px_2px_rgba(15,23,42,0.03)]';
+
+        const topRow = document.createElement('div');
+        topRow.className = 'flex items-start justify-between gap-2 mb-3';
+
+        const titleWrap = document.createElement('div');
+        titleWrap.className = 'min-w-0';
+
+        const titleEl = document.createElement('h2');
+        titleEl.className = 'text-xs font-semibold text-slate-700 tracking-tight truncate';
+        titleEl.title = item.title;
+        titleEl.textContent = item.title;
+
+        const catEl = document.createElement('span');
+        catEl.className = 'inline-block text-[11px] text-slate-400 mt-0.5 truncate max-w-full';
+        catEl.textContent = item.category;
+
+        titleWrap.appendChild(titleEl);
+        titleWrap.appendChild(catEl);
+
+        const actions = document.createElement('div');
+        actions.className = 'flex items-center gap-1.5 shrink-0';
+
+        const helpBtn = document.createElement('button');
+        helpBtn.type = 'button';
+        helpBtn.setAttribute('aria-label', `${item.title} hakkında bilgi`);
+        helpBtn.title = 'Sıfırdan anlat';
+        helpBtn.className = 'w-7 h-7 inline-flex items-center justify-center rounded-lg text-xs font-semibold bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.97] transition';
+        helpBtn.textContent = '?';
+        helpBtn.addEventListener('click', () => openExplainModal(item));
+
+        const copyBtn = document.createElement('button');
+        copyBtn.type = 'button';
+        copyBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.97] transition';
+        copyBtn.innerHTML = `
+          <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+          </svg>
+          <span>Kopyala</span>
+        `;
+
+        let btnTimer = null;
+        copyBtn.addEventListener('click', async () => {
+          const lhs = extractLhs(item.latex);
+          const ok = await copyToClipboard(`$$${lhs}$$`);
+          if (ok) {
+            copyBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-emerald-50 border border-emerald-200 text-emerald-700 transition';
+            copyBtn.innerHTML = `
+              <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+              </svg>
+              <span>Kopyalandı!</span>
+            `;
+            showToast(`${item.title} sol tarafı kopyalandı!`);
+            clearTimeout(btnTimer);
+            btnTimer = setTimeout(() => {
+              copyBtn.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-50 border border-slate-200 text-slate-600 hover:bg-slate-100 hover:text-slate-900 active:scale-[0.97] transition';
+              copyBtn.innerHTML = `
+                <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+                </svg>
+                <span>Kopyala</span>
+              `;
+            }, 1500);
+          }
+        });
+
+        actions.appendChild(helpBtn);
+        actions.appendChild(copyBtn);
+
+        topRow.appendChild(titleWrap);
+        topRow.appendChild(actions);
+
+        const mathStage = document.createElement('div');
+        mathStage.className = 'math-stage flex-1 flex items-center justify-center py-4 px-2 text-center';
+        mathStage.textContent = `$$${item.latex}$$`;
+
+        card.appendChild(topRow);
+        card.appendChild(mathStage);
+        fragment.appendChild(card);
+      });
+
+      grid.appendChild(fragment);
+      typesetMath(grid);
+    }
+
+    closeModalBtn.addEventListener('click', closeExplainModal);
+    explainModal.addEventListener('click', (e) => {
+      if (e.target === explainModal) closeExplainModal();
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeExplainModal();
+    });
+    modalCopyBtn.addEventListener('click', async () => {
+      if (!activeEquation) return;
+      const lhs = extractLhs(activeEquation.latex);
+      const ok = await copyToClipboard(`$$${lhs}$$`);
+      if (ok) showToast(`${activeEquation.title} sol tarafı kopyalandı!`);
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      const val = e.target.value;
+      clearSearch.classList.toggle('hidden', val.length === 0);
+      renderCards(val);
+    });
+
+    clearSearch.addEventListener('click', () => {
+      searchInput.value = '';
+      clearSearch.classList.add('hidden');
+      searchInput.focus();
+      renderCards('');
+    });
+
+    let copyAllTimer = null;
+    copyAllBtn.addEventListener('click', async () => {
+      if (visibleEquations.length === 0) return;
+      const allText = visibleEquations.map(eq => `$$${extractLhs(eq)}$$`).join('\n\n');
+      const ok = await copyToClipboard(allText);
+      if (ok) {
+        copyAllBtn.classList.remove('bg-slate-900', 'hover:bg-slate-800');
+        copyAllBtn.classList.add('bg-emerald-600', 'hover:bg-emerald-600');
+        copyAllBtn.innerHTML = `
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7" />
+          </svg>
+          <span>Kopyalandı!</span>
+        `;
+        showToast(`${visibleEquations.length} denklemin sol tarafı kopyalandı!`);
+        clearTimeout(copyAllTimer);
+        copyAllTimer = setTimeout(() => {
+          copyAllBtn.classList.remove('bg-emerald-600', 'hover:bg-emerald-600');
+          copyAllBtn.classList.add('bg-slate-900', 'hover:bg-slate-800');
+          copyAllBtn.innerHTML = `
+            <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z" />
+            </svg>
+            <span>Tümünü Kopyala</span>
+          `;
+        }, 1600);
+      }
+    });
+
+    renderCards();
+    window.addEventListener('load', () => {
+      typesetMath();
+    });
+  </script>
+</body>
+</html>
